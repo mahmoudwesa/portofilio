@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahmoud Wesam | Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#081b29;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* ================= BACKGROUND ================= */
+
+    .bg-animation{
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      z-index:-1;
+      overflow:hidden;
+    }
+
+    .bg-animation span{
+      position:absolute;
+      display:block;
+      width:20px;
+      height:20px;
+      background:#00f7ff;
+      opacity:0.15;
+      animation:animate 20s linear infinite;
+      bottom:-150px;
+      border-radius:50%;
+      box-shadow:0 0 20px #00f7ff;
+    }
+
+    .bg-animation span:nth-child(1){
+      left:10%;
+      width:80px;
+      height:80px;
+      animation-delay:0s;
+    }
+
+    .bg-animation span:nth-child(2){
+      left:20%;
+      width:20px;
+      height:20px;
+      animation-delay:2s;
+      animation-duration:12s;
+    }
+
+    .bg-animation span:nth-child(3){
+      left:35%;
+      width:60px;
+      height:60px;
+      animation-delay:4s;
+    }
+
+    .bg-animation span:nth-child(4){
+      left:50%;
+      width:30px;
+      height:30px;
+      animation-delay:0s;
+      animation-duration:18s;
+    }
+
+    .bg-animation span:nth-child(5){
+      left:70%;
+      width:90px;
+      height:90px;
+      animation-delay:3s;
+    }
+
+    .bg-animation span:nth-child(6){
+      left:85%;
+      width:40px;
+      height:40px;
+      animation-delay:7s;
+    }
+
+    @keyframes animate{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+
+      10%{
+        opacity:.3;
+      }
+
+      100%{
+        transform:translateY(-1000px) rotate(720deg);
+        opacity:0;
+      }
+    }
+
+    /* ================= HEADER ================= */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(8,27,41,.8);
+      backdrop-filter:blur(12px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:800;
+      color:white;
+    }
+
+    .logo span{
+      color:#00f7ff;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:35px;
+      font-size:18px;
+      transition:.4s;
+      position:relative;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      background:#00f7ff;
+      left:0;
+      bottom:-5px;
+      transition:.4s;
+    }
+
+    nav a:hover{
+      color:#00f7ff;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:140px 10% 80px;
+      gap:70px;
+    }
+
+    .hero-content{
+      flex:1;
+    }
+
+    .hero-content h3{
+      font-size:30px;
+      margin-bottom:10px;
+    }
+
+    .hero-content h1{
+      font-size:75px;
+      line-height:1.1;
+      margin-bottom:15px;
+      color:#00f7ff;
+    }
+
+    .hero-content h2{
+      font-size:38px;
+      margin-bottom:25px;
+    }
+
+    .typing{
+      color:#00f7ff;
+    }
+
+    .hero-content p{
+      font-size:17px;
+      line-height:1.8;
+      max-width:650px;
+      color:#d7d7d7;
+      margin-bottom:35px;
+    }
+
+    /* ================= SOCIAL ================= */
+
+    .socials{
+      display:flex;
+      gap:20px;
+      margin-bottom:35px;
+    }
+
+    .socials a{
+      width:55px;
+      height:55px;
+      border:2px solid #00f7ff;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:#00f7ff;
+      font-size:22px;
+      text-decoration:none;
+      transition:.4s;
+    }
+
+    .socials a:hover{
+      background:#00f7ff;
+      color:#081b29;
+      transform:translateY(-8px);
+      box-shadow:0 0 25px #00f7ff;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .btn{
+      display:inline-block;
+      padding:16px 45px;
+      background:#00f7ff;
+      color:#081b29;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:700;
+      transition:.4s;
+      box-shadow:0 0 25px #00f7ff44;
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 35px #00f7ff;
+    }
+
+    /* ================= IMAGE ================= */
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+    }
+
+    .image-box{
+      width:420px;
+      height:420px;
+      border-radius:50%;
+      overflow:hidden;
+      border:6px solid #00f7ff;
+      box-shadow:
+      0 0 25px #00f7ff,
+      0 0 50px #00f7ff;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .image-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    /* ================= SECTION ================= */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:55px;
+      color:#00f7ff;
+      margin-bottom:70px;
+    }
+
+    /* ================= SKILLS ================= */
+
+    .skills-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .skill-card{
+      background:#112e42;
+      padding:45px 30px;
+      border-radius:25px;
+      text-align:center;
+      transition:.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .skill-card::before{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:100%;
+      background:#00f7ff11;
+      top:0;
+      left:0;
+      transition:.5s;
+    }
+
+    .skill-card:hover::before{
+      width:100%;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 30px #00f7ff44;
+    }
+
+    .skill-card i{
+      font-size:60px;
+      color:#00f7ff;
+      margin-bottom:25px;
+    }
+
+    .skill-card h3{
+      margin-bottom:15px;
+      font-size:25px;
+    }
+
+    /* ================= PROJECTS ================= */
+
+    .project-card{
+      background:#112e42;
+      border-radius:25px;
+      overflow:hidden;
+      transition:.4s;
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px #00f7ff55;
+    }
+
+    .project-image{
+      width:100%;
+      height:300px;
+      overflow:hidden;
+    }
+
+    .project-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.5s;
+    }
+
+    .project-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .project-content{
+      padding:30px;
+    }
+
+    .project-content h3{
+      font-size:30px;
+      margin-bottom:15px;
+    }
+
+    .project-content p{
+      color:#d7d7d7;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .project-content a{
+      color:#00f7ff;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    /* ================= CONTACT ================= */
+
+    .contact form{
+      max-width:800px;
+      margin:auto;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .contact input,
+    .contact textarea{
+      padding:18px;
+      background:#112e42;
+      border:none;
+      border-radius:15px;
+      color:white;
+      font-size:16px;
+    }
+
+    .contact textarea{
+      height:180px;
+      resize:none;
+    }
+
+    .contact button{
+      padding:18px;
+      background:#00f7ff;
+      border:none;
+      border-radius:15px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.4s;
+    }
+
+    .contact button:hover{
+      box-shadow:0 0 25px #00f7ff;
+      transform:translateY(-5px);
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:#06141f;
+      text-align:center;
+      padding:30px;
+      color:#aaa;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:991px){
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      .hero-content h1{
+        font-size:55px;
+      }
+
+      .hero-content h2{
+        font-size:30px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .socials{
+        justify-content:center;
+      }
+
+      .image-box{
+        width:300px;
+        height:300px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="bg-animation">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Header -->
+  <header>
+
+    <div class="logo">
+      Mahmoud<span>Wesam</span>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+
+    <div class="hero-content" data-aos="fade-right">
+
+      <h3>Hello, It's Me</h3>
+
+      <h1>Mahmoud Wesam</h1>
+
+      <h2>
+        I'm a
+        <span class="typing"></span>
+      </h2>
+
+      <p>
+        Computer Science student passionate about Cyber Security,
+        Networking, and Front-End Development.
+        Building secure and modern digital experiences with
+        creativity and performance.
+      </p>
+
+      <div class="socials">
+
+        <a href="tel:01018629654">
+          <i class="fa-solid fa-phone"></i>
+        </a>
+
+        <a href="mailto:mahmoudwesam292@gmail.com">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/mahmoud-wesam-1b7812296" target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-github"></i>
+        </a>
+
+      </div>
+
+      <a href="#" class="btn">
+        Download CV
+      </a>
+
+    </div>
+
+    <div class="hero-image" data-aos="fade-left">
+
+      <div class="image-box">
+        <img src="mahmoud.jpeg" alt="Mahmoud">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+
+    <h2 class="section-title" data-aos="zoom-in">
+      Technical Skills
+    </h2>
+
+    <div class="skills-container">
+
+      <div class="skill-card" data-aos="flip-left">
+        <i class="fa-solid fa-code"></i>
+        <h3>Programming</h3>
+        <p>C++, JavaScript</p>
+      </div>
+
+      <div class="skill-card" data-aos="flip-right">
+        <i class="fa-solid fa-globe"></i>
+        <h3>Web Development</h3>
+        <p>HTML, CSS</p>
+      </div>
+
+      <div class="skill-card" data-aos="flip-left">
+        <i class="fa-solid fa-network-wired"></i>
+        <h3>Networking</h3>
+        <p>CCNA, Routing & Switching</p>
+      </div>
+
+      <div class="skill-card" data-aos="flip-right">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Cyber Security</h3>
+        <p>Security Fundamentals</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+
+    <h2 class="section-title" data-aos="zoom-in">
+      Projects
+    </h2>
+
+    <div class="project-card" data-aos="fade-up">
+
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200">
+      </div>
+
+      <div class="project-content">
+
+        <h3>Online Book Platform</h3>
+
+        <p>
+          A web-based platform for managing and browsing books
+          with a modern and user-friendly interface using HTML and CSS.
+        </p>
+
+        <a href="#">
+          View Project →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+
+    <h2 class="section-title" data-aos="zoom-in">
+      Contact Me
+    </h2>
+
+    <form data-aos="fade-up">
+
+      <input type="text" placeholder="Your Name" required>
+
+      <input type="email" placeholder="Your Email" required>
+
+      <textarea placeholder="Your Message"></textarea>
+
+      <button type="submit">
+        Send Message
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 Mahmoud Wesam | All Rights Reserved
+  </footer>
+
+  <!-- Typed JS -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+
+    // Typing Animation
+
+    var typed = new Typed(".typing", {
+
+      strings: [
+        "Front-End Developer",
+        "Cyber Security Student",
+        "Network Engineer",
+        "IT Specialist"
+      ],
+
+      typeSpeed:100,
+      backSpeed:60,
+      loop:true
+
+    });
+
+    // Scroll Animation
+
+    AOS.init({
+
+      duration:1200,
+
+    });
+
+  </script>
+
+</body>
+</html>
